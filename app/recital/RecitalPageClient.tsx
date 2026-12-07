@@ -258,8 +258,6 @@ export default function RecitalPageClient() {
                     {entries.map((entry) => {
                       const group = selectedGroupOf(entry);
                       const color = group ? colorFor(group) : null;
-                      const ambiguous =
-                        entry.kind === "team" && entry.groups.length > 1;
                       const label = group
                         ? `${group} · ${styleLabel(
                             group,
@@ -277,7 +275,7 @@ export default function RecitalPageClient() {
                             color
                               ? `${color.light} ${color.border}`
                               : "bg-white border-gray-200 opacity-70"
-                          } ${ambiguous && color ? "border-dashed" : ""}`}
+                          }`}
                         >
                           <PositionBadge
                             position={entry.position}
@@ -288,15 +286,6 @@ export default function RecitalPageClient() {
                               {entry.title}
                             </p>
                             <p className="text-sm text-gray-600">{label}</p>
-                            {ambiguous && group && (
-                              <p className="text-xs text-amber-700 mt-1">
-                                Same song title as{" "}
-                                {entry.groups
-                                  .filter((g) => g !== group)
-                                  .join(", ")}
-                                , so this may not be yours.
-                              </p>
-                            )}
                           </div>
                         </div>
                       );
