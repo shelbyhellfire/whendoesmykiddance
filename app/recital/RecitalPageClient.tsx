@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Papa from "papaparse";
 import { useEffect, useMemo, useState } from "react";
 import CopyLinkButton from "../components/CopyLinkButton";
@@ -62,7 +62,6 @@ const parseCsv = async (url: string) => {
 };
 
 export default function RecitalPageClient() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [teamRows, setTeamRows] = useState<Record<string, string>[]>([]);
   const [lineup, setLineup] = useState<LineupEntry[]>([]);
@@ -113,7 +112,8 @@ export default function RecitalPageClient() {
     const params = new URLSearchParams();
     if (next.length) params.set("team", next.join("|"));
     const qs = params.toString();
-    router.replace(qs ? `/recital?${qs}` : "/recital", { scroll: false });
+    // replaceState (not router.replace) so selecting a team never resets scroll
+    window.history.replaceState(null, "", qs ? `/recital?${qs}` : "/recital");
   };
 
   const toggle = (group: string) =>
