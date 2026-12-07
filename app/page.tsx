@@ -35,6 +35,18 @@ export default function Home() {
           </div>
         </div>
 
+        <div className="bg-indigo-50 border-2 border-indigo-200 rounded-lg p-6 flex flex-col mb-8">
+          <Link
+            href="/recital"
+            className="text-xl font-bold text-indigo-700 hover:text-indigo-900 underline decoration-2 underline-offset-4 transition duration-200 text-center mb-4 cursor-pointer"
+          >
+            Recital Lineup
+          </Link>
+          <p className="text-sm text-gray-700 text-center">
+            Pick your teams and see their routines in recital order.
+          </p>
+        </div>
+
         <div className="bg-gray-50 rounded-lg p-6 text-left mb-6">
           <h2 className="text-lg font-semibold text-gray-800 mb-3">
             Features:
