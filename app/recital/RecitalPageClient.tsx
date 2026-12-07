@@ -29,10 +29,11 @@ const groupColors = [
   },
 ];
 
-// "Starbursts Jazz" in group "Starbursts" -> "Jazz"; otherwise the full name
-const styleLabel = (group: string, team: string) =>
+// "Starbursts" + "Starbursts Jazz" -> "Starbursts · Jazz"; a team with a
+// single dance (team name == group) just shows the name once
+const teamLabel = (group: string, team: string) =>
   team.toLowerCase().startsWith(group.toLowerCase() + " ")
-    ? team.slice(group.length + 1)
+    ? `${group} · ${team.slice(group.length + 1)}`
     : team;
 
 function PositionBadge({
@@ -259,10 +260,10 @@ export default function RecitalPageClient() {
                       const group = selectedGroupOf(entry);
                       const color = group ? colorFor(group) : null;
                       const label = group
-                        ? `${group} · ${styleLabel(
+                        ? teamLabel(
                             group,
                             entry.teams[entry.groups.indexOf(group)] ?? group,
-                          )}`
+                          )
                         : entry.kind === "class"
                           ? "Recreational class"
                           : entry.kind === "unknown"
